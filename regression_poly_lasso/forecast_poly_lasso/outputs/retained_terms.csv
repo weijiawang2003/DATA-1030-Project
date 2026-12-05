@@ -1,0 +1,12 @@
+term,coefficient,degree,absolute_coefficient
+temperature_2m_mean_lag1,1.867605399235678,1,1.867605399235678
+daylight_duration_lag2,0.3900331212548366,1,0.3900331212548366
+wind_direction_10m_dominant_lag6 sunshine_duration_lag2,0.3540933921752747,2,0.3540933921752747
+wind_direction_10m_dominant_lag1^2,-0.2795275775297787,2,0.2795275775297787
+daylight_duration_lag1 weather_code_lag7,0.2776956207033583,2,0.2776956207033583
+pressure_msl_mean_lag4 wind_direction_10m_dominant_lag5,0.2725827239262101,2,0.2725827239262101
+et0_fao_evapotranspiration_lag6,0.2089976527730123,1,0.2089976527730123
+precipitation_hours_lag6 sunshine_duration_lag2,-0.1060576804848776,2,0.1060576804848776
+pressure_msl_mean_lag3 et0_fao_evapotranspiration_lag1,-0.0938055640227818,2,0.0938055640227818
+pressure_msl_mean_lag5 wind_direction_10m_dominant_lag5,0.0527917403180925,2,0.0527917403180925
+temperature_2m_max_lag5 surface_pressure_mean_lag6,-0.0286282883762394,2,0.0286282883762394

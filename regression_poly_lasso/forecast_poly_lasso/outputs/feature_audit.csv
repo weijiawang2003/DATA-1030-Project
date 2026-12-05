@@ -1,0 +1,20 @@
+feature,old_unit,API_unit,missing_days
+weather_code,wmo code,wmo code,0
+temperature_2m_mean,°C,°C,0
+temperature_2m_max,°C,°C,0
+temperature_2m_min,°C,°C,0
+cloud_cover_mean,%,%,0
+relative_humidity_2m_mean,%,%,0
+surface_pressure_mean,hPa,hPa,0
+pressure_msl_mean,hPa,hPa,0
+precipitation_sum,mm,mm,0
+rain_sum,mm,mm,0
+snowfall_sum,cm,cm,0
+precipitation_hours,h,h,0
+wind_speed_10m_max,km/h,km/h,0
+wind_gusts_10m_max,km/h,km/h,0
+wind_direction_10m_dominant,°,°,0
+shortwave_radiation_sum,MJ/m²,MJ/m²,0
+et0_fao_evapotranspiration,mm,mm,0
+sunshine_duration,s,s,0
+daylight_duration,s,s,0

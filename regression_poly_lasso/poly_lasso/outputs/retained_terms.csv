@@ -1,0 +1,73 @@
+term,coefficient,degree,absolute_coefficient
+temperature_2m_max_lag1,4.086562054684832,1,4.086562054684832
+temperature_2m_min_lag1,2.5556387890352017,1,2.5556387890352017
+daylight_duration_lag7,1.1785453386483171,1,1.1785453386483171
+surface_pressure_mean_lag1,0.7338424089234444,1,0.7338424089234444
+relative_humidity_2m_mean_lag1,0.6122139162129406,1,0.6122139162129406
+wind_direction_10m_dominant_lag1^2,-0.5162021259439363,2,0.5162021259439363
+temperature_2m_min_lag5,0.4062037875937386,1,0.4062037875937386
+temperature_2m_min_lag7,0.2771511250535107,1,0.2771511250535107
+wind_direction_10m_dominant_lag2^2,0.2570357028275933,2,0.2570357028275933
+temperature_2m_mean_lag1,0.1992617001893733,1,0.1992617001893733
+wind_direction_10m_dominant_lag1,-0.1721401510623636,1,0.1721401510623636
+temperature_2m_mean_lag7,0.1692553855235196,1,0.1692553855235196
+weather_code_lag1,-0.1673901587906899,1,0.1673901587906899
+pressure_msl_mean_lag1 daylight_duration_lag7,-0.1658357374305484,2,0.1658357374305484
+wind_direction_10m_dominant_lag1 daylight_duration_lag5,0.1623918714483802,2,0.1623918714483802
+wind_gusts_10m_max_lag1,-0.1525032812859143,1,0.1525032812859143
+temperature_2m_max_lag2 wind_speed_10m_max_lag2,-0.1522958511221565,2,0.1522958511221565
+surface_pressure_mean_lag1 pressure_msl_mean_lag2,0.1416112095361531,2,0.1416112095361531
+pressure_msl_mean_lag3,-0.1125235055983287,1,0.1125235055983287
+cloud_cover_mean_lag1 et0_fao_evapotranspiration_lag1,-0.110612115256266,2,0.110612115256266
+temperature_2m_min_lag1 weather_code_lag1,0.1099215902574171,2,0.1099215902574171
+wind_direction_10m_dominant_lag1 weather_code_lag1,-0.10785147864451,2,0.10785147864451
+wind_direction_10m_dominant_lag1 shortwave_radiation_sum_lag1,0.1057965188196747,2,0.1057965188196747
+relative_humidity_2m_mean_lag2,-0.1031157159805512,1,0.1031157159805512
+surface_pressure_mean_lag1 weather_code_lag1,0.0953330578921268,2,0.0953330578921268
+temperature_2m_min_lag1 cloud_cover_mean_lag2,0.0841771094278635,2,0.0841771094278635
+temperature_2m_min_lag4 pressure_msl_mean_lag1,-0.0794364998621227,2,0.0794364998621227
+cloud_cover_mean_lag2,-0.0772111788220348,1,0.0772111788220348
+surface_pressure_mean_lag2 shortwave_radiation_sum_lag2,0.0754998713240147,2,0.0754998713240147
+relative_humidity_2m_mean_lag1 surface_pressure_mean_lag2,0.0729247468964247,2,0.0729247468964247
+temperature_2m_min_lag7 wind_gusts_10m_max_lag1,0.0709479321101222,2,0.0709479321101222
+precipitation_hours_lag1,-0.0641606101426731,1,0.0641606101426731
+temperature_2m_min_lag6 weather_code_lag3,0.0620885015599868,2,0.0620885015599868
+temperature_2m_mean_lag2 temperature_2m_min_lag7,0.0612030993150008,2,0.0612030993150008
+temperature_2m_max_lag4,0.0597004822720129,1,0.0597004822720129
+surface_pressure_mean_lag1 precipitation_hours_lag2,-0.051671852941644,2,0.051671852941644
+wind_gusts_10m_max_lag1 daylight_duration_lag7,0.0516113979380261,2,0.0516113979380261
+snowfall_sum_lag1 weather_code_lag3,-0.051368374320654,2,0.051368374320654
+cloud_cover_mean_lag6 surface_pressure_mean_lag7,-0.048442817349215,2,0.048442817349215
+cloud_cover_mean_lag1 wind_direction_10m_dominant_lag2,-0.0424664004163088,2,0.0424664004163088
+temperature_2m_min_lag1 wind_direction_10m_dominant_lag2,-0.041089726056113,2,0.041089726056113
+temperature_2m_min_lag6,0.0393055881779043,1,0.0393055881779043
+pressure_msl_mean_lag1 et0_fao_evapotranspiration_lag7,-0.0386440816567749,2,0.0386440816567749
+wind_gusts_10m_max_lag2,-0.0356695679473032,1,0.0356695679473032
+relative_humidity_2m_mean_lag1 weather_code_lag7,0.0352666723227215,2,0.0352666723227215
+relative_humidity_2m_mean_lag2 pressure_msl_mean_lag3,-0.0309834252215175,2,0.0309834252215175
+cloud_cover_mean_lag2 surface_pressure_mean_lag1,-0.0306647185442751,2,0.0306647185442751
+et0_fao_evapotranspiration_lag2 weather_code_lag4,0.0301825606846074,2,0.0301825606846074
+surface_pressure_mean_lag2 et0_fao_evapotranspiration_lag3,0.0287880482756683,2,0.0287880482756683
+temperature_2m_min_lag1 surface_pressure_mean_lag1,-0.0285885677232711,2,0.0285885677232711
+temperature_2m_min_lag3,0.024707337094735,1,0.024707337094735
+cloud_cover_mean_lag2 wind_direction_10m_dominant_lag2,-0.0224005204154124,2,0.0224005204154124
+snowfall_sum_lag6 wind_speed_10m_max_lag4,0.0222393330132238,2,0.0222393330132238
+weather_code_lag1^2,-0.022162668132455,2,0.022162668132455
+pressure_msl_mean_lag3 wind_speed_10m_max_lag4,-0.0221575954041993,2,0.0221575954041993
+relative_humidity_2m_mean_lag2 weather_code_lag5,-0.0218907391454426,2,0.0218907391454426
+precipitation_sum_lag4 wind_gusts_10m_max_lag3,0.0201332039893296,2,0.0201332039893296
+snowfall_sum_lag2 wind_gusts_10m_max_lag6,0.0154719716517062,2,0.0154719716517062
+cloud_cover_mean_lag2 weather_code_lag6,-0.0154266542167129,2,0.0154266542167129
+wind_direction_10m_dominant_lag4 wind_direction_10m_dominant_lag5,0.0102510751813368,2,0.0102510751813368
+temperature_2m_min_lag7 weather_code_lag3,0.0076793598690045,2,0.0076793598690045
+pressure_msl_mean_lag4 wind_speed_10m_max_lag1,-0.0067326150630773,2,0.0067326150630773
+relative_humidity_2m_mean_lag2 shortwave_radiation_sum_lag7,0.0058968134856985,2,0.0058968134856985
+snowfall_sum_lag7 weather_code_lag2,-0.0045719924118775,2,0.0045719924118775
+surface_pressure_mean_lag2 wind_speed_10m_max_lag1,-0.0044200265148284,2,0.0044200265148284
+temperature_2m_max_lag7 wind_gusts_10m_max_lag1,0.0029905483948747,2,0.0029905483948747
+wind_gusts_10m_max_lag1 weather_code_lag3,-0.0029850964989198,2,0.0029850964989198
+temperature_2m_max_lag2 temperature_2m_min_lag7,0.002920876502801,2,0.002920876502801
+cloud_cover_mean_lag2 precipitation_hours_lag1,0.0011408398257469,2,0.0011408398257469
+cloud_cover_mean_lag2 shortwave_radiation_sum_lag7,0.0007179998703985,2,0.0007179998703985
+relative_humidity_2m_mean_lag5 snowfall_sum_lag2,-0.0005887617770705,2,0.0005887617770705
+pressure_msl_mean_lag3 weather_code_lag5,-0.0002019173961896,2,0.0002019173961896

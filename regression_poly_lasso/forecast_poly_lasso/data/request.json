@@ -1,0 +1,45 @@
+{
+  "endpoint": "https://api.open-meteo.com/v1/forecast",
+  "parameters": {
+    "latitude": 41.82682,
+    "longitude": -71.40293,
+    "daily": "weather_code,temperature_2m_mean,temperature_2m_max,temperature_2m_min,cloud_cover_mean,relative_humidity_2m_mean,surface_pressure_mean,pressure_msl_mean,precipitation_sum,rain_sum,snowfall_sum,precipitation_hours,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,shortwave_radiation_sum,et0_fao_evapotranspiration,sunshine_duration,daylight_duration",
+    "past_days": 92,
+    "forecast_days": 0,
+    "timezone": "America/New_York",
+    "temperature_unit": "celsius",
+    "wind_speed_unit": "kmh",
+    "precipitation_unit": "mm"
+  },
+  "requested_at_UTC": "2026-12-05T04:23:37.546192+00:00",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=41.82682&longitude=-71.40293&daily=weather_code%2Ctemperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Ccloud_cover_mean%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cpressure_msl_mean%2Cprecipitation_sum%2Crain_sum%2Csnowfall_sum%2Cprecipitation_hours%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Cshortwave_radiation_sum%2Cet0_fao_evapotranspiration%2Csunshine_duration%2Cdaylight_duration&past_days=92&forecast_days=0&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm",
+  "response_sha256": "f44913184cc8c33dfd6418dd59f12967e8d7a35b92e6141fee4759351a6143eb",
+  "units": {
+    "time": "iso8601",
+    "weather_code": "wmo code",
+    "temperature_2m_mean": "\u00b0C",
+    "temperature_2m_max": "\u00b0C",
+    "temperature_2m_min": "\u00b0C",
+    "cloud_cover_mean": "%",
+    "relative_humidity_2m_mean": "%",
+    "surface_pressure_mean": "hPa",
+    "pressure_msl_mean": "hPa",
+    "precipitation_sum": "mm",
+    "rain_sum": "mm",
+    "snowfall_sum": "cm",
+    "precipitation_hours": "h",
+    "wind_speed_10m_max": "km/h",
+    "wind_gusts_10m_max": "km/h",
+    "wind_direction_10m_dominant": "\u00b0",
+    "shortwave_radiation_sum": "MJ/m\u00b2",
+    "et0_fao_evapotranspiration": "mm",
+    "sunshine_duration": "s",
+    "daylight_duration": "s"
+  },
+  "grid": {
+    "latitude": 41.819527,
+    "longitude": -71.39102,
+    "elevation": 42.0,
+    "timezone": "America/New_York"
+  }
+}

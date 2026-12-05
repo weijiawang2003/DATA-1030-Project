@@ -1,0 +1,29 @@
+{
+  "data_source": "Forecast API model output; not observations or ERA5",
+  "endpoint": "https://api.open-meteo.com/v1/forecast",
+  "target": "Next-day API-modeled mean temperature",
+  "raw_days": 92,
+  "training_first": "2026-09-10",
+  "training_last": "2026-11-16",
+  "source_commit": "a924195733ffa5c590f956755914da65b733a57d",
+  "source_csv": "data/forecast_daily.csv",
+  "source_sha256": "c5692e2aa4c32cd75ae643063ac5e43baf7365d892db9f4288efafec46944120",
+  "alpha": 1.0,
+  "tuning": true,
+  "training_rows": 68,
+  "test_rows": 17,
+  "test_start": "2026-11-17",
+  "test_end": "2026-12-03",
+  "raw_predictors": 133,
+  "polynomial_terms": 9044,
+  "retained_terms": 11,
+  "shap_baseline": 13.177941176470588,
+  "solver": "LARS warm start plus random coordinate descent, tol=1e-6 max_iter=1000000; active and excluded KKT tolerance=1e-4",
+  "versions": {
+    "python": "3.12.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.15.2",
+    "sklearn": "1.6.1"
+  }
+}

@@ -1,3 +1,21 @@
+# Regression studies and polynomial Lasso
+
+This folder contains the earlier regression input comparisons and two complete polynomial Lasso studies. The studies retain their own supporting code, saved data where applicable, result tables, model artifacts, and figures.
+
+| Notebook | Purpose | Supporting files |
+|---|---|---|
+| [Poly_Lasso_Regression.ipynb](poly_lasso/Poly_Lasso_Regression.ipynb) | Historical ERA5 study: seven-day inputs, polynomial Lasso, validation, baselines, error analysis and interpretation | `poly_lasso/analysis.py`, `poly_lasso/outputs/`, [study README](poly_lasso/README.md) |
+| [Poly_Lasso_Forecast_API.ipynb](forecast_poly_lasso/Poly_Lasso_Forecast_API.ipynb) | Separate 92-day Forecast API study, retuned alpha, the same categories of evaluation and interpretation | `forecast_poly_lasso/forecast_analysis.py`, `forecast_poly_lasso/data/`, `forecast_poly_lasso/outputs/`, [study README](forecast_poly_lasso/README.md) |
+| [01_lag_days.ipynb](01_lag_days.ipynb) | Compare one through 28 days of recent input history | `experiments.py`, `quadratic.py`, `validation_folds.csv` |
+| [02_calendar_and_history.ipynb](02_calendar_and_history.ipynb) | Compare recent, calendar and previous-year input combinations | Same shared input-experiment files |
+| [03_model_specific_lookback.ipynb](03_model_specific_lookback.ipynb) | Repeat input scenarios with each model’s selected lookback | Same shared input-experiment files |
+
+Open either polynomial Lasso notebook from its own folder or launch Jupyter from the repository root. Defaults load the saved run; recomputation and Forecast API refresh are opt-in. The original study uses the repository CSV at `team_project_bill/data/BROWN-2006-2025.csv`. The Forecast API study preserves its exact response in its own `data/` directory. Forecast-model targets and the short holdout make its results different in meaning from the historical ERA5 study.
+
+The sections below preserve the earlier input-comparison documentation and results.
+
+---
+
 # Weather regression input experiments
 
 The notebooks in this folder compare the model's performance under different data inputs. They use the project’s [daily weather dataset](../team_project_bill/data/BROWN-2006-2025.csv) and the model lineup and hyperparameters from [main.ipynb](../team_project_bill/main.ipynb).
