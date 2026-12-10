@@ -57,7 +57,7 @@ This is a retrospective reanalysis study; live deployment would require timely w
 | `data/` | Raw API responses, processed historical tables, and the saved Forecast API snapshot. |
 | `figures/` | Existing EDA figures and historical/Forecast API Polynomial Lasso figures. |
 | `results/` | Saved models, predictions, validation scores, interpretation tables, and run metadata. |
-| `report/` | Midterm report PDF, source-report bookmark, and supporting documentation. The final-presentation PDF has not yet been added. |
+| `report/` | Midterm report PDF, source-report bookmark, and supporting documentation. Final presentation: [PDF](report/Final_Presentation.pdf). |
 | `src/` | All Python files and notebooks, including regression/classification analyses, input experiments, EDA helpers, and tests. |
 | `src/environment/` | Python package metadata, requirements, and the Conda environment definition. |
 | `src/config/config.json` | Configuration for the reusable data-preparation framework. |
