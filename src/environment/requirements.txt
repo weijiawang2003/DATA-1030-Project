@@ -1,0 +1,16 @@
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+matplotlib==3.11.0
+requests==2.34.2
+scipy
+joblib
+threadpoolctl
+openmeteo-requests
+requests-cache
+retry-requests
+xgboost
+shap
+statsmodels
+ipython
+nbformat
