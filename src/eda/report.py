@@ -18,12 +18,8 @@ for source in [ROOT / "src", ROOT / "src/regression_experiments"]:
         sys.path.insert(0, str(source))
 
 import pandas as pd
-import os 
-import openmeteo_requests
-import requests_cache
-from retry_requests import retry
+import argparse
 from eda.utils import create_folder, singular_attribute_EDA_all
-from eda.data_api import get_API
 from eda.test_dataframe import dataframe_test
 from eda.EDA import singular_attribute_EDA, correlation_EDA, EDA00
 
@@ -35,8 +31,7 @@ from eda.EDA import singular_attribute_EDA, correlation_EDA, EDA00
 LAT, LON = 41.82682, -71.40293
 START, END = "2006-01-01", "2025-01-01"
 
-folder_name = str(ROOT / "data/processed")
-file_name = f"BROWN-{START}-{END}.csv"
+daily_file = ROOT / "data/processed/BROWN-2006-2025.csv"
 
 figure_folder = str(ROOT / "figures")
 EDA_folder = str(ROOT / "figures/EDA")
@@ -373,21 +368,18 @@ X2_ordinal = []
 
 y2_ordinal = []
 
-# %% API
-create_folder(folder_name)
+# %% Input
+parser = argparse.ArgumentParser(description="Generate EDA from the historical weather table.")
+parser.add_argument("--refresh", action="store_true", help="Download a fresh table before plotting.")
+if parser.parse_args().refresh:
+    from eda.data_api import get_API
+
+    daily = get_API(LAT, LON, START, END, KEYS)
+    daily.to_csv(daily_file, index=False)
+
 create_folder(single_attribute_EDA_folder)
 create_folder(correlation_EDA_folder)
-
-dataset = get_API(LAT, LON, START, END, KEYS)
-
-dataset.head()
-
-dataset.to_csv(folder_name + "/" + file_name, index=False)
-
-#EDA
-
-# %% Input
-data = pd.read_csv(folder_name + "/" + file_name)
+data = pd.read_csv(daily_file)
 
 # dates downloaded from the API
 dates = list(data["date"])
@@ -405,15 +397,3 @@ eda = EDA00(data, names, dates)
 eda.XX_EDA(X2_continuous, X2_categorical, X2_ordinal, ["precipitation_sum", "rain_sum", "snowfall_sum"], folder_name = XX_EDA_folder)
 eda.Xy_EDA(X2_continuous, X2_categorical, X2_ordinal, y2_continuous, y2_categorical, y2_ordinal, Xy_EDA_input, folder_name = Xy_EDA_folder)
 eda.timeseries_EDA(X2_continuous, X2_categorical, X2_ordinal, y2_continuous, y2_categorical, y2_ordinal, folder_name = time_series_EDA_folder)
-
-# %% Split
-
-# %% Preprocess
-
-# %% Model
-
-# %% CV
-
-# %% Test
-
-# %% Explanation

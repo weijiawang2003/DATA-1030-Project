@@ -1,69 +1,49 @@
-# Brown Weather Project
+# Next-day weather at Brown University
 
-DATA1030 project for **next-day mean-temperature prediction** near Brown University (41.82682, -71.40293). The repository includes the data-preparation framework, regression and classification notebooks, and saved historical and Forecast API Polynomial Lasso results.
+Can the past week’s weather tell us whether tomorrow will be wet and how warm it will be? We forecast the probability of precipitation and daily mean temperature at the ERA5 grid point near Brown University in Providence, Rhode Island.
 
-[Midterm report](report/Report.pdf) · [Data dictionary](report/documentation/data_dictionary.md)
+Bill Zhao, Weijia Wang, Chencheng Hou, and Guanxi Liu · DATA1030, Fall 2026
+
+[Final presentation](report/Final_Presentation.pdf) · [Midterm report](report/Midterm_Report.pdf) · [Data dictionary](report/documentation/data_dictionary.md)
 
 ## Run
 
 From the repository root:
 
 ```bash
-conda env create -f src/environment/environment.yml
+conda env create -f environment.yml
 conda activate weather1030
-python -m pip install -e src/environment --no-deps
-jupyter lab src/Weather_Project.ipynb
+jupyter lab
 ```
 
-The command-line interface offers three explicit stages:
+Open a notebook from the table below. The historical inputs, predictions, and scores are included. The five-seed classifier notebook reproduces its summary and ROC figure from saved probabilities. Set `refit = True` there to train all eight models again.
 
-```bash
-python -m weather_project --stage plan
-python -m weather_project --stage collect
-python -m weather_project --stage prepare
-```
+| Analysis | Start here | Saved output |
+| --- | --- | --- |
+| Historical data and EDA | [Collection and plots](src/eda/report.py) | [Daily data](data/processed/BROWN-2006-2025.csv) · [EDA figures](figures/EDA/) |
+| Choosing the lookback window | [Autoregression, 1–14 days](src/notebooks/shared/autoregression.ipynb) | [Validation scores](results/autoregression/) |
+| Precipitation model selection | [Validation comparison](src/notebooks/shared/classifier_validation.ipynb) | [Validation figures](figures/validation/) |
+| Ridge logistic regression | [Tuning, test results and SHAP](src/notebooks/classification/ridge.ipynb) | [Results](results/ridge/) · [Figures](figures/ridge/) |
+| XGBoost classification | [XGBoost analysis](src/notebooks/classification/XGBoost_Classifier.ipynb) · [Bill’s classifier comparison](src/notebooks/classification/classifier.ipynb) | [Results](results/xgboost/) · [Figures](figures/xgboost/) |
+| Eight classifiers and two baselines | [Five-seed test comparison](src/classifier_comparison/Five_Seed_Classifier_Table.ipynb) | [Scores and predictions](results/classifier_comparison/) · [ROC](figures/classifier_comparison/test_roc.png) |
+| Temperature model comparison | [Regression notebook](src/notebooks/regression/updatemain.ipynb) · [Input experiments](report/documentation/regression_experiments.md) | [Validation results](results/regression_experiments/) |
+| Polynomial Lasso | [Historical analysis](src/regression_experiments/poly_lasso/Poly_Lasso_Regression.ipynb) · [Forecast API experiment](src/regression_experiments/forecast_poly_lasso/Poly_Lasso_Forecast_API.ipynb) | [Historical results](results/poly_lasso/) · [Forecast results](results/forecast_poly_lasso/) |
+| Support vector regression | [SVR analysis](src/notebooks/regression/SVR_Regressor.ipynb) | [Results](results/svr/) · [Figures](figures/svr/) |
 
-The default `plan` only previews configuration. `collect` reuses the bundled raw response when its query matches `src/config/config.json`; otherwise it requests API data. `prepare` reads local daily data and creates samples and feature documentation without training models. Generated `samples.csv` is not committed; recreate it locally when needed.
+## Data and evaluation
 
-Environment: Python **3.14.6**; NumPy **2.4.6**, pandas **3.0.3**, scikit-learn **1.9.0**, Matplotlib **3.11.0**, requests **2.34.2**, JupyterLab **4.6.4**, ipykernel **7.3.0**. Additional notebook imports are listed in the requirements file. Saved model artifacts record their original numerical-package versions in their run metadata. See [environment.yml](src/environment/environment.yml) and [requirements.txt](src/environment/requirements.txt).
+The final models use 6,941 consecutive daily records from January 1, 2006 through January 1, 2025. A wet day has WMO weather code ≥ 51, including drizzle, rain and snow. Seven lag days leave 6,934 target dates. The first 5,547 form the development set. The last 1,387 form the test set, beginning March 17, 2021.
 
-## Data and task
+The reference split uses five expanding folds with 924 validation days each. The five-seed classification analysis also uses 365-day validation windows at seed-specific start dates. The individual Ridge presentation uses wind in degrees (133 inputs). The final all-model table uses sine and cosine for Ridge (140 inputs), a fixed probability cutoff of 0.50, and five test scores per model. Its ROC markers show test performance at cutoffs selected on validation. These two Ridge runs have separate result folders.
 
-Both historical collections use Open-Meteo ERA5 for Brown University, with `America/New_York` as the requested timezone. They have different scopes:
+The midterm [feature-preparation notebook](src/Weather_Project.ipynb) uses the separate 2001–2025 archive and a 63-day history. To run that pipeline from the command line, install it with `python -m pip install -e src/environment --no-deps` and run `python -m weather_project --stage prepare`. The Forecast API experiments use their recorded forecast inputs. The data dictionary documents the historical collections and units.
 
-| Collection | Dates, inclusive | Records | Weather fields | Location |
-| --- | --- | ---: | ---: | --- |
-| Modeling | 2001-01-01–2025-12-31 | 9,131 | 15 | `data/raw/`, `data/processed/daily.csv` |
-| Exploratory | 2006-01-01–2025-01-01 | 6,941 | 19 | `data/processed/BROWN-2006-2025.csv` |
+## Environment and files
 
-The eight original Bill EDA figures are preserved unchanged in `figures/EDA/`. They describe the full exploratory period, including years assigned to validation and testing; they are not training-only EDA.
+The classification results use Python 3.14.6, NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0, XGBoost 3.2.0 and SHAP 0.52.0. See the [pinned packages](src/environment/requirements.txt). The saved Polynomial Lasso fits used Python 3.12.2 and scikit-learn 1.6.1; their [run metadata](results/poly_lasso/run_metadata.json) records the original versions.
 
-For the data-preparation framework below, the only y for target day **d** is `target_mean_temperature` (°C). X contains 28 preceding days and seven-day windows around the corresponding month/day in each of five previous years: **63 positions**. Each holds 15 weather fields and two calendar encodings; two target-date encodings produce **63 × 17 + 2 = 1,073 raw predictors**, excluding metadata and y. WMO one-hot encoding and circular wind conversion change the transformed dimension.
+`data/` holds raw and processed inputs, `src/` the notebooks and Python code, `figures/` the plots, `results/` the predictions, metrics and fitted models, and `report/` the PDFs and documentation. Bill’s historical files are organized by purpose in these same directories. The [file history](report/documentation/file_history.csv) maps their original names to their current locations.
 
-All source dates precede d. February 29 anchors become February 28 in non-leap years. Complete contexts provide 7,302 eligible target dates, split chronologically:
+Run `python src/eda/report.py` to plot the included historical CSV. Add `--refresh` to download a fresh copy. Run `python -m unittest discover -s src/tests -v` for the feature-preparation checks.
 
-| Split | Target dates | Samples |
-| --- | --- | ---: |
-| Training | 2006-01-04–2017-12-31 | 4,380 |
-| Validation | 2018-01-01–2021-12-31 | 1,461 |
-| Test | 2022-01-01–2025-12-31 | 1,461 |
-
-This is a retrospective reanalysis study; live deployment would require timely weather observations. The separate seven-day model notebooks retain their own chronological splits and preprocessing. Historical Polynomial Lasso results are stored in `results/poly_lasso/`; the independent 92-day Forecast API snapshot is in `data/forecast_poly_lasso/`, with results in `results/forecast_poly_lasso/`.
-
-## Repository
-
-| Location | Contents |
-| --- | --- |
-| `data/` | Raw API responses, processed historical tables, and the saved Forecast API snapshot. |
-| `figures/` | Existing EDA figures and historical/Forecast API Polynomial Lasso figures. |
-| `results/` | Saved models, predictions, validation scores, interpretation tables, and run metadata. |
-| `report/` | Midterm report PDF, source-report bookmark, and supporting documentation. Final presentation: [PDF](report/Final_Presentation.pdf). |
-| `src/` | All Python files and notebooks, including regression/classification analyses, input experiments, EDA helpers, and tests. |
-| `src/environment/` | Python package metadata, requirements, and the Conda environment definition. |
-| `src/config/config.json` | Configuration for the reusable data-preparation framework. |
-
-The current and earlier model notebooks are preserved in `src/notebooks/regression/` and `src/notebooks/classification/`. The latest added `updatemain2.ipynb` and `SVR_Regressor.ipynb` are retained. Input experiments and Polynomial Lasso notebooks are in `src/regression_experiments/`. Open notebooks from the repository root or their containing folders; setup cells locate the shared data and results.
-
-Offline framework checks: `python -m unittest discover -s src/tests -v`.
-
-Weather data by [Open-Meteo.com](https://open-meteo.com/) and Copernicus ERA5, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Data are transformed into project features and figures. Code uses the [MIT License](LICENSE).
+Weather data from [Open-Meteo](https://open-meteo.com/) and Copernicus ERA5 are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code is available under the [MIT License](LICENSE).

@@ -1,0 +1,2 @@
+date,observed_wet,rain_mm,precipitation_mm,weather_code,base_log_odds,reference_probability,forecast_log_odds,forecast_probability
+2024-12-11,1,76.1,76.1,65,-0.14048680177083323,0.4649359508510285,0.8268942807898692,0.695697841648668
