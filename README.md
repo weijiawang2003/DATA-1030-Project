@@ -28,7 +28,9 @@ Open a notebook from the table below. The historical inputs, predictions, and sc
 | Eight classifiers and two baselines | [Five-seed test comparison](src/classifier_comparison/Five_Seed_Classifier_Table.ipynb) | [Scores and predictions](results/classifier_comparison/) · [ROC](figures/classifier_comparison/test_roc.png) |
 | Temperature model comparison | [Regression notebook](src/notebooks/regression/updatemain.ipynb) · [Input experiments](report/documentation/regression_experiments.md) | [Validation results](results/regression_experiments/) |
 | Polynomial Lasso | [Historical analysis](src/regression_experiments/poly_lasso/Poly_Lasso_Regression.ipynb) · [Forecast API experiment](src/regression_experiments/forecast_poly_lasso/Poly_Lasso_Forecast_API.ipynb) | [Historical results](results/poly_lasso/) · [Forecast results](results/forecast_poly_lasso/) |
-| Support vector regression | [SVR analysis](src/notebooks/regression/SVR_Regressor.ipynb) | [Results](results/svr/) · [Figures](figures/svr/) |
+| Support vector regression | [Presentation analysis](src/notebooks/regression/SVR_Regressor.ipynb) · [Guanxi Liu’s interpretability notebook](src/notebooks/regression/SVR_Interpretability.ipynb) | [Results](results/svr/) · [Figures](figures/svr/) |
+
+To run Guanxi Liu’s SVR interpretability notebook, install LIME in the project environment with `python -m pip install lime` and open the notebook in Jupyter.
 
 ## Data and evaluation
 
