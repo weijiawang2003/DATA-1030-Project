@@ -2,27 +2,13 @@
 
 This notebook predicts daily mean temperature in Providence, Rhode Island, using an RBF Support Vector Regressor (SVR) and historical weather observations from the BROWN-2006-2025 dataset.
 
-## Repository layout
+## Notebook
 
-```text
-team_project_bill/
-├── data/
-│   └── BROWN-2006-2025.csv
-└── src/
-    └── SVR_Regressor/
-        ├── SVR_Regressor.ipynb
-        └── README.md
-```
+[Guanxi Liu’s SVR notebook](../src/notebooks/regression/SVR_Interpretability.ipynb) is preserved exactly as uploaded in [PR #1](https://github.com/weijiawang2003/DATA-1030-Project/pull/1), including its tables and figures.
 
 ## Setup and execution
 
-Install the dependencies in your Python environment:
-
-```bash
-pip install numpy pandas matplotlib scikit-learn shap lime jupyter
-```
-
-Open `src/SVR_Regressor/SVR_Regressor.ipynb` in Jupyter and run all cells in order. Run from `src/SVR_Regressor/` and ensure the data-loading cell uses `pd.read_csv("../../data/BROWN-2006-2025.csv")`. If using a plain Python script instead, use the same working directory. KernelSHAP and repeated permutation importance may take considerable time.
+Activate the project environment and install LIME with `python -m pip install lime`. Open the notebook in Jupyter and run it from its containing directory. Its original relative data path links to the [project weather data](../data/processed/BROWN-2006-2025.csv).
 
 ## Methodology
 
@@ -51,8 +37,6 @@ Open `src/SVR_Regressor/SVR_Regressor.ipynb` in Jupyter and run all cells in ord
 | Persistence baseline RMSE | 3.315 °C |
 
 The original model reduced RMSE by approximately 24.9% relative to persistence. Yesterday's maximum temperature ranked highest individually; historical mean temperature ranked highest in grouped permutation importance. Daylight duration and relative humidity were the leading non-temperature variables.
-
-The newly added CV interpretability section has not been executed yet; run it before reporting numerical fold-level findings.
 
 ## Limitations
 
