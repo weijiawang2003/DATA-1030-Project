@@ -1,14 +1,18 @@
 # Data dictionary
 
-## Collections
+## Final model inputs
 
-Both collections request ERA5 through the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) at Brown University (**41.82682, -71.40293**). The modeling response selects grid **41.75, -71.50**, elevation **42 m**. These are gridded reanalysis values, not campus station measurements.
+The final presentation uses [6,941 daily records](../../data/processed/BROWN-2006-2025.csv), with one date, one WMO code and 18 numerical fields. For a target date, each model uses the previous seven days. The temperature target is the mean at 2 m in °C. The precipitation target is 1 if the target day's WMO weather code is at least 51, covering drizzle, rain and snow. The first seven dates supply history, leaving 6,934 targets.
+
+## Historical collections
+
+Both collections request ERA5 through the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) at Brown University (**41.82682, -71.40293**). The 25-year midterm response selects grid **41.75, -71.50**, elevation **42 m**. These are gridded reanalysis values, not campus station measurements.
 
 | Collection | Inclusive dates | Rows | Weather fields | Total columns |
 | --- | --- | ---: | ---: | ---: |
-| Modeling raw API daily response | 2001-01-01–2025-12-31 | 9,131 | 15 | 16, including `time` |
-| Modeling `data/processed/daily.csv` | Same period | 9,131 | 15 | 19, including metadata and derived fields |
-| EDA `data/processed/BROWN-2006-2025.csv` | 2006-01-01–2025-01-01 | 6,941 | 19 | 20, including `date` |
+| Midterm raw API daily response | 2001-01-01–2025-12-31 | 9,131 | 15 | 16, including `time` |
+| Midterm `data/processed/daily.csv` | Same period | 9,131 | 15 | 19, including metadata and derived fields |
+| Final modeling and EDA `data/processed/BROWN-2006-2025.csv` | 2006-01-01–2025-01-01 | 6,941 | 19 | 20, including `date` |
 
 The timezone request is `America/New_York`. The modeling cache and collection metadata retain the query, retrieval timestamp, units, returned grid, quality checks, and `utc_offset_seconds` (**-14400** in this response), documenting the API's daily boundaries. The modeling daily dates are complete and unique, with no missing requested weather values.
 
@@ -34,16 +38,16 @@ The modeling request explicitly selects Celsius, km/h, and mm. All fields below 
 | `daylight_duration` | Daylight length | seconds |
 | `weather_code` | Most severe daily WMO condition | category |
 
-The EDA collection includes these 15 fields and four extras, which are **not** included in the current 1,073-predictor selection:
+The final 19-field collection includes all 15 fields above and these four additional measurements.
 
-| EDA-only field | Meaning | Unit |
+| Additional final-model field | Meaning | Unit |
 | --- | --- | --- |
 | `surface_pressure_mean` | Mean pressure at the surface | hPa |
 | `wind_gusts_10m_max` | Maximum wind gust at 10 m | km/h |
 | `et0_fao_evapotranspiration` | Reference evapotranspiration total | mm |
 | `sunshine_duration` | Sunshine length | seconds |
 
-## Dates, derived fields, and categories
+## Midterm derived columns and WMO categories
 
 API `time` is renamed `date`. It identifies the observation day in the daily tables; in prepared samples, `date` means the last input-day boundary, d−1. `city` is the location category, currently `Brown University`. `temp_range` is maximum minus minimum temperature (°C).
 
@@ -60,7 +64,7 @@ Both collected datasets contain the following **13 WMO codes**. Codes are nomina
 
 These are observed categories; the [API's complete code table](https://open-meteo.com/en/docs/historical-weather-api) also lists other model-dependent possibilities.
 
-## Prepared samples
+## Midterm 63-day feature design
 
 For target d, retain 28 recent observations (d−1 through d−28) and 35 prior-year observations: five years × offsets −3 through +3 around the corresponding month/day. February 29 anchors become February 28 in non-leap years. Windows may cross year boundaries; all source dates must precede d. Missing context dates exclude a sample; missing predictor measurements remain missing.
 

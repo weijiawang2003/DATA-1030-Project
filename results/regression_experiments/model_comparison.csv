@@ -1,0 +1,13 @@
+model,best params,val RMSE,test RMSE,improvement vs baseline (%)
+NN,"hidden_layer_sizes = (128,), alpha = 10",2.687,2.451,19.2
+Poly Lasso,"degree = 2, alpha = 0.1",2.617,2.454,19.1
+SVR,"C = 1000, gamma = 0.0001",2.656,2.482,18.2
+LinearRegression,-,2.659,2.487,18.1
+Ridge,alpha = 6.9e-05,2.656,2.488,18.0
+RandomForest,"max_depth = 12, max_features = 0.5",2.711,2.489,18.0
+ElasticNet,"alpha = 0.00215, l1_ratio = 0.9",2.652,2.511,17.3
+Lasso,alpha = 0.00379,2.649,2.513,17.2
+Poly Ridge,"degree = 2, alpha = 1128.8",3.240,2.692,11.3
+Baseline,temperature_2m_mean lag 1-7 only,3.086,3.035,0.0
+Poly,degree = 2,6.449,10.790,-255.5
+KNN,"n_neighbors = 30, weights = distance",3.859,NaN,NaN

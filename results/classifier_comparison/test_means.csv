@@ -1,0 +1,11 @@
+Model,Accuracy,Precision,Recall,F1
+XGBoost,0.675,0.733,0.598,0.658
+Random Forest,0.660,0.725,0.566,0.636
+Ridge,0.666,0.712,0.610,0.657
+SVC,0.659,0.706,0.601,0.649
+Lasso,0.660,0.701,0.614,0.655
+Logistic Regression,0.655,0.693,0.612,0.650
+KNN (uniform),0.610,0.669,0.506,0.576
+KNN (distance),0.609,0.668,0.506,0.576
+Yesterday baseline,0.596,0.614,0.613,0.614
+Always-wet baseline,0.524,0.524,1.000,0.688
