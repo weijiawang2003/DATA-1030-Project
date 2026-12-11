@@ -1,0 +1,23 @@
+{
+  "source_commit": "a924195733ffa5c590f956755914da65b733a57d",
+  "source_csv": "data/processed/BROWN-2006-2025.csv",
+  "source_sha256": "e1ac9e85c904d3b35bfcc4ee3bb30d8e8e47a7f78d76454ebcc5b9586dd71ea5",
+  "alpha": 0.1,
+  "tuning": false,
+  "training_rows": 5547,
+  "test_rows": 1387,
+  "test_start": "2021-03-17",
+  "test_end": "2025-01-01",
+  "raw_predictors": 133,
+  "polynomial_terms": 9044,
+  "retained_terms": 72,
+  "shap_baseline": 11.239908413025061,
+  "solver": "Active-set Lasso, tol=1e-6; excluded KKT tolerance=1e-5",
+  "versions": {
+    "python": "3.12.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.15.2",
+    "sklearn": "1.6.1"
+  }
+}

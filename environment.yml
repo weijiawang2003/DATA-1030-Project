@@ -5,6 +5,4 @@ dependencies:
   - python=3.14.6
   - pip
   - pip:
-      - -r requirements.txt
-      - jupyterlab==4.6.4
-      - ipykernel==7.3.0
+      - -r src/environment/requirements.txt

@@ -72,7 +72,7 @@ def run_pipeline(stage="plan", config_path=None, project_root=None):
     if stage not in STAGES:
         raise ValueError(f"Choose one of {STAGES}; model fitting is intentionally outside this runner")
     root = Path(project_root or PROJECT_ROOT).resolve()
-    config = json.loads(Path(config_path or root / "config.json").read_text())
+    config = json.loads(Path(config_path or root / "src/config/config.json").read_text())
     boundaries = [date.fromisoformat(config[key]) for key in ("start_date", "train_end", "validation_end", "end_date")]
     if not boundaries[0] < boundaries[1] < boundaries[2] < boundaries[3]:
         raise ValueError("Require start_date < train_end < validation_end < end_date")

@@ -1,0 +1,3 @@
+Period,First date,Last date,Days,Wet days,Wet fraction
+Train + validation,2006-01-08,2021-03-16,5547,2610,0.4705246078961601
+Test,2021-03-17,2025-01-01,1387,727,0.5241528478731075
